@@ -29,6 +29,8 @@ ARG SNAPPIER_SERVER_DOWNLOAD_BASE_URL=https://snappierserver.app/files/v2.0.6-24
 
 ENV SNAPPIER_SERVER_VERSION=${SNAPPIER_SERVER_VERSION}
 
+ARG WIREPROXY_VERSION=1.1.3
+
 # Copy all rootfs files first
 COPY rootfs/ /
 
@@ -54,6 +56,19 @@ RUN case "${BUILD_ARCH}" in \
     && rm snappier-server-cli.zip \
     && ls -la /usr/local/bin/snappier-server \
     && file /usr/local/bin/snappier-server
+
+# Download and install wireproxy (WireGuard client exposing a local SOCKS5/HTTP proxy)
+RUN case "${BUILD_ARCH}" in \
+    aarch64) WIREPROXY_ARCH="arm64" ;; \
+    amd64) WIREPROXY_ARCH="amd64" ;; \
+    *) echo "Unsupported architecture: ${BUILD_ARCH}" && exit 1 ;; \
+    esac \
+    && curl -fL -o wireproxy.tar.gz "https://github.com/windtf/wireproxy/releases/download/v${WIREPROXY_VERSION}/wireproxy_linux_${WIREPROXY_ARCH}.tar.gz" \
+    && tar -xzf wireproxy.tar.gz wireproxy \
+    && mv wireproxy /usr/local/bin/wireproxy \
+    && chmod +x /usr/local/bin/wireproxy \
+    && rm wireproxy.tar.gz \
+    && /usr/local/bin/wireproxy --version
 
 COPY rootfs/ /
 

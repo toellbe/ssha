@@ -1,6 +1,6 @@
 # Home Assistant Add-on: Snappier Server
 
-**Version:** `1.5.5`  
+**Version:** `1.5.6`  
 **Runtime:** Snappier Server CLI (stable) `v2.0.6-24`
 
 ![Supports aarch64 Architecture][aarch64-shield]
@@ -74,6 +74,8 @@ stream_auth_signed: true
 | `ssl_cert` | SSL certificate path (optional) | `/ssl/fullchain.pem` |
 | `ssl_key` | SSL private key path (optional) | `/ssl/privkey.pem` |
 | `stream_auth_signed` | Sets `stream_auth: "signed"` in Snappier's `config.json` (signed stream URLs); when off the key is removed | `true` |
+| `wireproxy_config` | Path to a [wireproxy](https://github.com/windtf/wireproxy) config file (e.g. `/config/wireproxy.conf`); when set and present, wireproxy v1.1.3 is started alongside Snappier | `""` |
+| `wireproxy_proxy_url` | Proxy URL exposed by your wireproxy config (e.g. `socks5://127.0.0.1:25344`); exported as `ALL_PROXY`/`HTTP_PROXY`/`HTTPS_PROXY` for Snappier | `""` |
 
 ### EPG Configuration
 

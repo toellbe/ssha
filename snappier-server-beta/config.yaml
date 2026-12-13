@@ -1,5 +1,5 @@
 name: Snappier Server Beta Unofficial
-version: "1.4.7-beta.1"
+version: "1.4.8-beta.1"
 slug: snappier-server-beta
 description: Self-hosted, lightweight recording and streaming service (beta)
 arch:
@@ -38,6 +38,8 @@ options:
   ssl_cert: "/ssl/fullchain.pem"
   ssl_key: "/ssl/privkey.pem"
   stream_auth_signed: true
+  wireproxy_config: ""
+  wireproxy_proxy_url: ""
 schema:
   recordings_folder: str
   movies_folder: str
@@ -49,3 +51,5 @@ schema:
   ssl_cert: str?
   ssl_key: str?
   stream_auth_signed: bool?
+  wireproxy_config: str?
+  wireproxy_proxy_url: str?

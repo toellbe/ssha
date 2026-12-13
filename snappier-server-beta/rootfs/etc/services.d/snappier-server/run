@@ -113,6 +113,8 @@ persist_api_token_option() {
         --arg xtream_folder "$(bashio::config 'xtream_folder')" \
         --arg api_token "${token}" \
         --arg timezone "$(bashio::config 'timezone')" \
+        --arg wireproxy_config "$(bashio::config 'wireproxy_config')" \
+        --arg wireproxy_proxy_url "$(bashio::config 'wireproxy_proxy_url')" \
         '{
             options: {
                 recordings_folder: $recordings_folder,
@@ -121,7 +123,9 @@ persist_api_token_option() {
                 pvr_folder: $pvr_folder,
                 xtream_folder: $xtream_folder,
                 api_token: $api_token,
-                timezone: $timezone
+                timezone: $timezone,
+                wireproxy_config: $wireproxy_config,
+                wireproxy_proxy_url: $wireproxy_proxy_url
             }
         }')"
 
@@ -135,6 +139,30 @@ persist_api_token_option() {
         bashio::log.warning "Could not persist API token to add-on settings."
     fi
 }
+
+# Optional: start wireproxy (WireGuard -> local SOCKS5/HTTP proxy)
+WIREPROXY_CONFIG="$(bashio::config 'wireproxy_config')"
+if [ -n "${WIREPROXY_CONFIG}" ] && [ "${WIREPROXY_CONFIG}" != "null" ]; then
+    if [ -f "${WIREPROXY_CONFIG}" ]; then
+        bashio::log.info "Starting wireproxy with ${WIREPROXY_CONFIG}..."
+        /usr/local/bin/wireproxy -c "${WIREPROXY_CONFIG}" &
+        WIREPROXY_PID=$!
+        trap 'kill "${WIREPROXY_PID}" 2>/dev/null' EXIT
+        sleep 2
+        if ! kill -0 "${WIREPROXY_PID}" 2>/dev/null; then
+            bashio::log.warning "wireproxy exited right after start - check ${WIREPROXY_CONFIG}."
+        fi
+
+        PROXY_URL="$(bashio::config 'wireproxy_proxy_url')"
+        if [ -n "${PROXY_URL}" ] && [ "${PROXY_URL}" != "null" ]; then
+            export ALL_PROXY="${PROXY_URL}" HTTP_PROXY="${PROXY_URL}" HTTPS_PROXY="${PROXY_URL}"
+            export NO_PROXY="localhost,127.0.0.1,::1,supervisor"
+            bashio::log.info "Snappier Server will use proxy ${PROXY_URL}."
+        fi
+    else
+        bashio::log.warning "wireproxy_config ${WIREPROXY_CONFIG} not found - wireproxy not started."
+    fi
+fi
 
 # Start Snappier Server and redact sensitive token output from logs.
 /usr/local/bin/snappier-server --config /config/snappier/config.json 2>&1 | while IFS= read -r line; do

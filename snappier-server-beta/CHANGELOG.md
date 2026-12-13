@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.8-beta.1] - 2026-12-13
+
+### Added
+- Bundled wireproxy `v1.1.3` (amd64 + aarch64)
+- `wireproxy_config` add-on option — path to a wireproxy config; starts wireproxy when the file exists
+- `wireproxy_proxy_url` add-on option — exports the proxy URL as `ALL_PROXY`/`HTTP_PROXY`/`HTTPS_PROXY` for Snappier
+
 ## [1.4.7-beta.1] - 2026-12-13
 
 ### Changed
