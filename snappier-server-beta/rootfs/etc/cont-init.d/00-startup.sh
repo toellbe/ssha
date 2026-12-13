@@ -44,8 +44,6 @@ if [ -z "${_api_token}" ]; then
         --arg xtream_folder "$(bashio::config 'xtream_folder')" \
         --arg api_token "${_api_token}" \
         --arg timezone "$(bashio::config 'timezone')" \
-        --arg wireproxy_config "$(bashio::config 'wireproxy_config')" \
-        --arg wireproxy_proxy_url "$(bashio::config 'wireproxy_proxy_url')" \
         '{
             options: {
                 recordings_folder: $recordings_folder,
@@ -54,9 +52,7 @@ if [ -z "${_api_token}" ]; then
                 pvr_folder: $pvr_folder,
                 xtream_folder: $xtream_folder,
                 api_token: $api_token,
-                timezone: $timezone,
-                wireproxy_config: $wireproxy_config,
-                wireproxy_proxy_url: $wireproxy_proxy_url
+                timezone: $timezone
             }
         }')"
     if curl -sS \

@@ -38,8 +38,6 @@ options:
   ssl_cert: "/ssl/fullchain.pem"
   ssl_key: "/ssl/privkey.pem"
   stream_auth_signed: true
-  wireproxy_config: ""
-  wireproxy_proxy_url: ""
 schema:
   recordings_folder: str
   movies_folder: str
@@ -51,5 +49,3 @@ schema:
   ssl_cert: str?
   ssl_key: str?
   stream_auth_signed: bool?
-  wireproxy_config: str?
-  wireproxy_proxy_url: str?
