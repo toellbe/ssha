@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.6] - 2026-12-13
+
+### Added
+- Bundled wireproxy `v1.1.3` at `/usr/local/bin/wireproxy` (amd64 + aarch64) for use by Snappier's own VPN setup
+
 ## [1.5.5] - 2026-12-13
 
 ### Changed
