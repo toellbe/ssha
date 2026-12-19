@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.7] - 2026-12-19
+
+### Changed
+- Updated Snappier Server CLI to `v2.0.7-15` (amd64 + aarch64)
+- Rebuild pulls current Debian bookworm packages (ffmpeg, curl, jq, …); wireproxy `v1.1.3` is already the latest
+
 ## [1.5.6] - 2026-12-13
 
 ### Added
