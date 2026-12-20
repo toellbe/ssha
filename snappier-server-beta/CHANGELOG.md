@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.10-beta.1] - 2026-12-20
+
+### Changed
+- Updated Snappier Server CLI to `v2.0.8-4` (amd64 + aarch64)
+
 ## [1.4.9-beta.1] - 2026-12-19
 
 ### Changed
