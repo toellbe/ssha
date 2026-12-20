@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.8] - 2026-12-20
+
+### Changed
+- Removed deprecated `build.yaml`; base image and build args now live in the Dockerfile (fixes Supervisor warning)
+
 ## [1.5.7] - 2026-12-19
 
 ### Changed

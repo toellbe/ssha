@@ -1,6 +1,6 @@
 # Home Assistant Add-on: Snappier Server
 
-**Version:** `1.5.6`  
+**Version:** `1.5.8`  
 **Runtime:** Snappier Server CLI (stable) `v2.0.7-15`
 
 ![Supports aarch64 Architecture][aarch64-shield]

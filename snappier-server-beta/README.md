@@ -1,6 +1,6 @@
 # Home Assistant Add-on: Snappier Server Beta
 
-**Version:** `1.4.8-beta.1`  
+**Version:** `1.4.11-beta.1`  
 **Runtime:** Snappier Server CLI **beta** `v2.0.8-4`
 
 > **⚠️ WORK IN PROGRESS - EXPERIMENTAL**  
