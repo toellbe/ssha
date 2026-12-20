@@ -32,7 +32,7 @@ This add-on supports the full feature set of Snappier Server, including:
 - 📡 **EPG Support**: Electronic Program Guide with configurable refresh intervals
 - 🎯 **Comskip Integration**: Automatic commercial/reclame detection and skip support
 - 🔁 **Xtream Proxy**: Works as a proxy for Xtream streams and playlists
-- 🔐 **WireGuard VPN**: [wireproxy](https://github.com/windtf/wireproxy) is bundled so Snappier Server can reach your provider through WireGuard
+- 🔐 **WireGuard VPN**: [wireproxy](https://github.com/windtf/wireproxy) is bundled so Snappier Server can reach your provider through WireGuard, for recordings, downloads and play-through streaming (when enabled in Snappier's VPN settings)
 
 ## Installation
 
