@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.9] - 2026-12-26
+
+### Added
+- Stable now fetches the latest Snappier Server CLI at every start (from `snappierserver.app/latest.json`, minisign-verified, cached in `/data`); the CLI bundled at build time is the fallback if the site is unreachable or the download fails
+
 ## [1.5.8] - 2026-12-20
 
 ### Changed

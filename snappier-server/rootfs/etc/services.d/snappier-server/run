@@ -46,29 +46,47 @@ else
     bashio::log.info "No SSL certificate paths configured or files not found. Running in HTTP mode."
 fi
 
+# Pick the newest stable CLI (downloads it when newer than the built-in one)
+read -r SNAPPIER_BIN SNAPPIER_RESOLVED_VERSION < <(/usr/local/bin/snappier-update.sh)
+BAKED_BIN="/usr/local/bin/snappier-server"
+SNAPPIER_BIN="${SNAPPIER_BIN:-${BAKED_BIN}}"
+
 # Check if snappier-server binary exists
-if [ ! -f "/usr/local/bin/snappier-server" ]; then
-    bashio::log.error "Snappier Server binary not found at /usr/local/bin/snappier-server"
+if [ ! -f "${SNAPPIER_BIN}" ]; then
+    bashio::log.warning "Snappier Server binary not found at ${SNAPPIER_BIN}, using built-in version"
+    SNAPPIER_BIN="${BAKED_BIN}"
+    SNAPPIER_RESOLVED_VERSION="${SNAPPIER_SERVER_VERSION}"
+fi
+if [ ! -f "${SNAPPIER_BIN}" ]; then
+    bashio::log.error "Snappier Server binary not found at ${SNAPPIER_BIN}"
     exit 1
 fi
 
+chmod +x "${SNAPPIER_BIN}"
+
+# A freshly downloaded binary that cannot run falls back to the built-in one
+if [ "${SNAPPIER_BIN}" != "${BAKED_BIN}" ] && ! "${SNAPPIER_BIN}" --help >/dev/null 2>&1; then
+    bashio::log.warning "Downloaded Snappier Server ${SNAPPIER_RESOLVED_VERSION} cannot be executed, using built-in version"
+    SNAPPIER_BIN="${BAKED_BIN}"
+    SNAPPIER_RESOLVED_VERSION="${SNAPPIER_SERVER_VERSION}"
+fi
+export SNAPPIER_SERVER_VERSION="${SNAPPIER_RESOLVED_VERSION:-${SNAPPIER_SERVER_VERSION}}"
+bashio::log.info "Using Snappier Server v${SNAPPIER_SERVER_VERSION} (${SNAPPIER_BIN})"
+
 # Debug: Check binary information
 bashio::log.info "Binary information:"
-ls -la /usr/local/bin/snappier-server
-file /usr/local/bin/snappier-server
-
-# Make sure the binary is executable
-chmod +x /usr/local/bin/snappier-server
+ls -la "${SNAPPIER_BIN}"
+file "${SNAPPIER_BIN}"
 
 # Test if the binary can be executed
-if ! /usr/local/bin/snappier-server --help >/dev/null 2>&1; then
+if ! "${SNAPPIER_BIN}" --help >/dev/null 2>&1; then
     bashio::log.error "Binary cannot be executed. This might be due to:"
-    bashio::log.error "1. Missing dynamic libraries (try: ldd /usr/local/bin/snappier-server)"
+    bashio::log.error "1. Missing dynamic libraries (try: ldd ${SNAPPIER_BIN})"
     bashio::log.error "2. Wrong architecture or libc version"
     bashio::log.error "3. Binary corruption"
     
     # Try to get more information
-    ldd /usr/local/bin/snappier-server 2>&1 || bashio::log.warning "ldd failed - static binary or missing libraries"
+    ldd "${SNAPPIER_BIN}" 2>&1 || bashio::log.warning "ldd failed - static binary or missing libraries"
     
     bashio::log.error "Falling back to placeholder mode..."
     while true; do
@@ -137,7 +155,7 @@ persist_api_token_option() {
 }
 
 # Start Snappier Server and redact sensitive token output from logs.
-/usr/local/bin/snappier-server --config /config/snappier/config.json 2>&1 | while IFS= read -r line; do
+"${SNAPPIER_BIN}" --config /config/snappier/config.json 2>&1 | while IFS= read -r line; do
     if [[ "${line}" =~ \.Auth\..*[Tt]oken.*:[[:space:]]*([A-Za-z0-9_\-\.]{8,}) ]] || \
        [[ "${line}" =~ [Aa][Pp][Ii][[:space:]][Tt]oken.*:[[:space:]]*([A-Za-z0-9_\-\.]{8,}) ]]; then
         token="${BASH_REMATCH[1]}"
