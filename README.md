@@ -132,7 +132,7 @@ These directories are accessible from other Home Assistant add-ons.
 
 ### Architecture
 - **Base Image**: Debian Linux for glibc compatibility
-- **Snappier Server (stable)**: CLI binaries from `https://snappierserver.app/files/`
+- **Snappier Server (stable)**: CLI binaries from `https://snappierserver.app/files/`; the latest release is fetched at every start (built-in version as fallback)
 - **Snappier Server Beta**: CLI binaries from `https://snappierserver.app/betaFiles/`
 - **Video Processing**: FFmpeg integration
 - **Multi-Architecture**: Support for amd64, aarch64

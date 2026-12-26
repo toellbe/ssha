@@ -1,7 +1,7 @@
 # Home Assistant Add-on: Snappier Server
 
 **Version:** `1.5.9`  
-**Runtime:** Snappier Server CLI (stable) `v2.0.7-15`
+**Runtime:** Snappier Server CLI (stable), latest release fetched at start (built-in fallback `v2.0.7-15`)
 
 ![Supports aarch64 Architecture][aarch64-shield]
 ![Supports amd64 Architecture][amd64-shield]
@@ -146,12 +146,12 @@ These directories are accessible from other Home Assistant add-ons.
 
 ### Architecture
 - **Base Image**: Debian Linux for glibc compatibility
-- **Snappier Server**: CLI binaries `v2.0.7-15` from `https://snappierserver.app/files/`
+- **Snappier Server**: CLI binaries from `https://snappierserver.app/files/` (latest fetched at start, `v2.0.7-15` built in as fallback)
 - **Video Processing**: FFmpeg integration
 - **Multi-Architecture**: Support for amd64, aarch64
 
 ### Build Information
-- Uses Snappier Server stable CLI binaries `v2.0.7-15` (not Docker wrapper)
+- Uses Snappier Server stable CLI binaries, latest fetched at start with `v2.0.7-15` as built-in fallback (not Docker wrapper)
 - Simplified single-service architecture
 - Fixed port mapping for stability
 - Persistent storage integration
