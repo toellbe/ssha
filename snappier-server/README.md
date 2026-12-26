@@ -1,7 +1,7 @@
 # Home Assistant Add-on: Snappier Server
 
-**Version:** `1.5.8`  
-**Runtime:** Snappier Server CLI (stable) `v2.0.7-15`
+**Version:** `1.5.9`  
+**Runtime:** Snappier Server CLI (stable), latest release fetched at start (built-in fallback `v2.0.7-15`)
 
 ![Supports aarch64 Architecture][aarch64-shield]
 ![Supports amd64 Architecture][amd64-shield]
@@ -79,6 +79,10 @@ stream_auth_signed: true
 
 [wireproxy](https://github.com/windtf/wireproxy) v1.1.3 is bundled at `/usr/local/bin/wireproxy` so Snappier Server can use it for its own VPN setup. The add-on does not start or configure it.
 
+### Automatic updates
+
+On every start the add-on checks `https://snappierserver.app/latest.json` for the latest stable Snappier Server CLI. A newer release is downloaded once, verified against the publisher's minisign signature and cached in the add-on's `/data` folder (the two newest are kept). If the site is unreachable, the download or signature check fails, or the new binary does not run, the add-on uses the newest cached or the build-time CLI (`v2.0.7-15`) instead. Restart the add-on to pick up a new release.
+
 ### EPG Configuration
 
 EPG is now configured entirely through the Snappier Server web dashboard (Settings → EPG) — no Home Assistant add-on options are required. See the [Snappier Server documentation](https://snappierserver.app/docs.html#epg) for details.
@@ -142,12 +146,12 @@ These directories are accessible from other Home Assistant add-ons.
 
 ### Architecture
 - **Base Image**: Debian Linux for glibc compatibility
-- **Snappier Server**: CLI binaries `v2.0.7-15` from `https://snappierserver.app/files/`
+- **Snappier Server**: CLI binaries from `https://snappierserver.app/files/` (latest fetched at start, `v2.0.7-15` built in as fallback)
 - **Video Processing**: FFmpeg integration
 - **Multi-Architecture**: Support for amd64, aarch64
 
 ### Build Information
-- Uses Snappier Server stable CLI binaries `v2.0.7-15` (not Docker wrapper)
+- Uses Snappier Server stable CLI binaries, latest fetched at start with `v2.0.7-15` as built-in fallback (not Docker wrapper)
 - Simplified single-service architecture
 - Fixed port mapping for stability
 - Persistent storage integration

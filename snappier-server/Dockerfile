@@ -15,6 +15,7 @@ RUN \
         jq \
         ffmpeg \
         unzip \
+        minisign \
         tzdata \
         file \
         ca-certificates \
@@ -74,7 +75,7 @@ COPY rootfs/ /
 WORKDIR /app
 
 # Make run scripts executable
-RUN chmod a+x /etc/services.d/*/run \
+RUN chmod a+x /etc/services.d/*/run /usr/local/bin/snappier-update.sh \
     && chmod a+x /etc/cont-init.d/*
 
 # Labels
